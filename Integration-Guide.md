@@ -1,5 +1,7 @@
 We are happy to assist, please reach out to us at dev-support@ampleforth.org
 
+## Ampleforth Exchange Integration Guide
+
 ### Table of Contents  
 - [1. Introduction](#intro)  
   * [1.1 Rebase Output](#output)
