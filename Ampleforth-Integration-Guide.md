@@ -12,7 +12,7 @@ We are happy to assist, please reach out to us at dev-support@ampleforth.org
   * [2.5 Trading Pause](#trading_pause)
   * [2.6 Order Book](#order_book)
 - [3. Integration Testing](#integration_testing)  
-
+<br>
 <a name="intro"/>
 
 # 1. Introduction
