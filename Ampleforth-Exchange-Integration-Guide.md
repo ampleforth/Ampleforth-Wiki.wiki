@@ -27,3 +27,14 @@ The `rebase` method strictly adheres to a simple set of rules. Specifically, reb
 
 Please note that block timestamps may have slight deviation from wall timestamps. Continue reading below to learn about the integration steps in greater detail.
 
+## 2. Integration Steps
+All integration steps derive from the observation that user-balances may change in the rebase window. For centralized exchanges, there are two key things to note: 1) When a user’s balance changes on-chain it must be propagated to off-chain accounting, and 2) If a user’s balance decreases, some orders may then be unable to be filled. To safely manage this, centralized exchanges need to sequentially:
+
+1. **PAUSE** withdrawals and trading
+1. **UPDATE** balances
+1. **RESUME** withdrawals and trading
+
+Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
+
+
+
