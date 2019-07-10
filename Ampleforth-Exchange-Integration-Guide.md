@@ -1,4 +1,4 @@
-For assistance, please reach out to us at dev-support@ampleforth.org
+We are happy to assist, please reach out to us at dev-support@ampleforth.org
 
 ### Table of Contents  
 - [1. Introduction](#intro)  
