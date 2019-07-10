@@ -27,7 +27,7 @@ Each time a `rebase` changes the total supply, all user wallets holding AMPL tok
 
 <a name="output"/>
 
-### 1.1 Rebase Output
+## 1.1 Rebase Output
 
 Each time a `rebase` executes succesfully, the function emits a log message that includes an updated `totalSupply` 
 
@@ -40,7 +40,7 @@ This new `totalSupply` value from the log output, can be used to safely update u
 
 <a name="rules"/>
 
-### 1.2 Rebase Rules
+## 1.2 Rebase Rules
 The `rebase` method strictly adheres to a simple set of rules. Specifically, rebases:
 1. Occur at most once per day.
 1. Only occur within the block timestamp window: **8:00PM UTC - 8:20PM UTC**.
@@ -63,7 +63,7 @@ Below is a sample timeline of events that safely propagates supply changes to us
 
 <a name="timeline"/>
 
-### 2.1 Example Timeline
+## 2.1 Example Timeline
 
     7:50pm UTC - AMPL deposits and withdrawals are paused
     7:55pm UTC - AMPL trading is paused
@@ -74,7 +74,7 @@ Below is a sample timeline of events that safely propagates supply changes to us
   
 <a name="watching"/>
 
-### 2.2 Watching for Rebase Events
+## 2.2 Watching for Rebase Events
 
 It is recommended that the exchange listens for or polls the rebase log message (LogRebase) and wait for X confirmations before applying the result.
 
@@ -84,7 +84,7 @@ Listening should go until at least X confirmation blocks after the last block wh
 
 <a name="deposits_and_withdrawals"/>
 
-### 2.3 Deposits and Withdrawals
+## 2.3 Deposits and Withdrawals
 
 * Deposits and withdrawals of AMPLs should be paused X minutes before the window start. This ensures there’s no race condition between balance adjustments onchain and offchain. 
 * These can be unpaused after the window end or rebase transaction is confirmed, after all balances have been updated and trading has resumed. 
@@ -94,7 +94,7 @@ Note that if an incoming deposit were to happen during a pause window, the block
 
 <a name="balance_updates"/>
 
-### 2.4 Balance Updates
+## 2.4 Balance Updates
 
 If balance updates are a non-atomic operation in your infrastructure, AMPL trading should be paused before updating user balances.Every balance is then adjusted by the same, global scaling factor. The scaling factor `S` is calculated as follows: 
 
@@ -104,7 +104,7 @@ The `old_supply` is the last supply that was used for exchange balance updates. 
 
 <a name="trading_pause"/>
 
-### 2.5 Trading Pause
+## 2.5 Trading Pause
 
 AMPL trading should be paused before balance and order book updates.
 During the pause window, it is recommended that trades are cancellable.
@@ -112,7 +112,7 @@ During the pause window, it is recommended that when a user tries to place a new
 
 <a name="order_book"/>
 
-### 2.6 Order Book
+## 2.6 Order Book
 
 In the case where balances decrease, there may be some open orders in the book which cannot be filled. For example:
 
