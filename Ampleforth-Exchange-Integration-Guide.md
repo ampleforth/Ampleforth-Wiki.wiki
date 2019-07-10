@@ -93,4 +93,7 @@ The first option is the least disruptive and may also be the easiest if the exch
 
 ## 3. Integration Testing
 
+To test and deploy your integration, please refer to: 
+* Deployment Info
+* Test Case Checklist
 
