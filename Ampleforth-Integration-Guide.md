@@ -1,8 +1,6 @@
 We are happy to assist, please reach out to us at dev-support@ampleforth.org
 
-## Ampleforth Exchange Integration Guide
-
-### Table of Contents  
+## Table of Contents  
 - [1. Introduction](#intro)  
   * [1.1 Rebase Output](#output)
   * [1.2 Rebase Rules](#rules)
@@ -17,7 +15,7 @@ We are happy to assist, please reach out to us at dev-support@ampleforth.org
 
 <a name="intro"/>
 
-## 1. Introduction
+# 1. Introduction
 
 The Ampleforth AMPL token is a standard ERC-20 token deployed on Ethereum, with one unique piece of behavior: it has a `rebase` function that adjusts the total supply up or down. The size of this adjustment is calculated automatically. For full context about the economic motivation for this solution please see the [whitepaper](https://www.ampleforth.org/paper).
 
@@ -53,7 +51,7 @@ Please note that block timestamps may have slight deviation from wall timestamps
 
 <a name="steps"/>
 
-## 2. Integration Steps
+# 2. Integration Steps
 All integration steps derive from the observation that user-balances may change in the rebase window. For centralized exchanges, there are two key things to note: 1) When a user’s balance changes on-chain it must be propagated to off-chain accounting, and 2) If a user’s balance decreases, some orders may then be unable to be filled. To safely manage this, centralized exchanges need to sequentially:
 
 1. **PAUSE** withdrawals and trading
@@ -130,7 +128,7 @@ The first option is the least disruptive and may also be the easiest if the exch
 
 <a name="integration_testing"/>
 
-## 3. Integration Testing
+# 3. Integration Testing
 
 To test and deploy your integration, please refer to: 
 * [Integration Deployment Info](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Deployment-Info)
