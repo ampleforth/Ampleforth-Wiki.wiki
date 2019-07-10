@@ -132,7 +132,7 @@ The first option is the least disruptive and may also be the easiest if the exch
 
 To test and deploy your integration, please refer to: 
 * [Deployment Info](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Deployment-Info)
-* Test Case Checklist
+* [Test Case Checklist](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Testing-Checklist)
 
 For assistance, please reach out to us at dev-support@ampleforth.org
 <br><br>
