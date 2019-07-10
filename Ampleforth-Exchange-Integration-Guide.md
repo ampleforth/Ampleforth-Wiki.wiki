@@ -7,7 +7,7 @@ We are happy to assist, please reach out to us at dev-support@ampleforth.org
 - [2. Integration Steps](#steps)  
   * [2.1 Example Timeline](#timeline)
   * [2.2 Watching for Rebase Events](#watching)
-  * [2.3 Deposits and Withdrawals](#deposits_and_withdrawals)
+  * [2.3 Deposits & Withdrawals](#deposits_and_withdrawals)
   * [2.4 Balance Updates](#balance_updates)
   * [2.5 Trading Pause](#trading_pause)
   * [2.6 Order Book](#order_book)
@@ -84,7 +84,7 @@ Listening should go until at least X confirmation blocks after the last block wh
 
 <a name="deposits_and_withdrawals"/>
 
-## 2.3 &nbsp;Deposits and Withdrawals
+## 2.3 &nbsp;Deposits & Withdrawals
 
 * Deposits and withdrawals of AMPLs should be paused X minutes before the window start. This ensures there’s no race condition between balance adjustments onchain and offchain. 
 * These can be unpaused after the window end or rebase transaction is confirmed, after all balances have been updated and trading has resumed. 
