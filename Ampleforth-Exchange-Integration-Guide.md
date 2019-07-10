@@ -1,5 +1,19 @@
 For assistance, please reach out to us at dev-support@ampleforth.org
 
+### Table of Contents  
+- [1. Introduction](#intro)  
+  * [1.1 Rebase Rules](#rules)
+- [2. Integration Steps](#steps)  
+  * [2.1 Example Timeline](#timeline)
+  * [2.2 Watching for Rebase Events](#watching)
+  * [2.3 Deposits and Withdrawals](#deposits_and_withdrawals)
+  * [2.4 Balance Updates](#balance_updates)
+  * [2.5 Trading Pause](#trading_pause)
+  * [2.6 Order Book](#order_book)
+- [3. Integration Testing](#integration_testing)  
+
+<a name="intro"/>
+
 ## 1. Introduction
 
 The Ampleforth AMPL token is a standard ERC-20 token deployed on Ethereum, with one unique piece of behavior: it has a `rebase` function that adjusts the total supply up or down. The size of this adjustment is calculated automatically. 
@@ -19,6 +33,8 @@ Each time a `rebase` executes succesfully, the function emits a log message that
 
 This new `totalSupply` value from the log output, can be used to safely update user balances on centralized exchanges.
 
+<a name="rules"/>
+
 ### 1.1 Rebase Rules
 The `rebase` method strictly adheres to a simple set of rules. Specifically, rebases:
 1. Occur at most once per day.
@@ -27,6 +43,8 @@ The `rebase` method strictly adheres to a simple set of rules. Specifically, reb
 1. If a rebase fails within the time window, the protocol waits until the next window to accept another rebase call.
 
 Please note that block timestamps may have slight deviation from wall timestamps. Continue reading below to learn about the integration steps in greater detail.
+
+<a name="steps"/>
 
 ## 2. Integration Steps
 All integration steps derive from the observation that user-balances may change in the rebase window. For centralized exchanges, there are two key things to note: 1) When a user’s balance changes on-chain it must be propagated to off-chain accounting, and 2) If a user’s balance decreases, some orders may then be unable to be filled. To safely manage this, centralized exchanges need to sequentially:
@@ -37,6 +55,8 @@ All integration steps derive from the observation that user-balances may change 
 
 Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
 
+<a name="timeline"/>
+
 ### 2.1 Example Timeline
 
     7:50pm UTC - AMPL deposits and withdrawals are paused
@@ -46,6 +66,8 @@ Below is a sample timeline of events that safely propagates supply changes to us
     8:06pm UTC - Rebase event has passed X confirmations. Balances are updated
     8:07pm UTC - Trading unpaused, deposits/withdrawals unpaused
   
+<a name="watching"/>
+
 ### 2.2 Watching for Rebase Events
 
 It is recommended that the exchange listens for or polls the rebase log message (LogRebase) and wait for X confirmations before applying the result.
@@ -53,6 +75,8 @@ It is recommended that the exchange listens for or polls the rebase log message 
 Listening should begin with the first block whose timestamp is within the window. If the exchange listening process uses wall time, they should begin watching X minutes before window start to account for block timestamp drift.
 
 Listening should go until at least X confirmation blocks after the last block whose timestamp is within the window. This accounts for any uncle blocks or chain reorganizations.
+
+<a name="deposits_and_withdrawals"/>
 
 ### 2.3 Deposits and Withdrawals
 
@@ -62,6 +86,8 @@ Listening should go until at least X confirmation blocks after the last block wh
 
 Note that if an incoming deposit were to happen during a pause window, the block timestamp of that deposit should be observed. Before crediting a user’s account, check if the transfer happened before or after the rebase operation, because the scaling factor may need to be applied.
 
+<a name="balance_updates"/>
+
 ### 2.4 Balance Updates
 
 If balance updates are a non-atomic operation in your infrastructure, AMPL trading should be paused before updating user balances.Every balance is then adjusted by the same, global scaling factor. The scaling factor `S` is calculated as follows: 
@@ -70,11 +96,15 @@ If balance updates are a non-atomic operation in your infrastructure, AMPL tradi
 
 The `old_supply` is the last supply that was used for exchange balance updates. This is important, in case a previous rebase event was missed. The `new_supply` is simply the current `totalSupply()`, X confirmations after the rebase.
 
+<a name="trading_pause"/>
+
 ### 2.5 Trading Pause
 
 AMPL trading should be paused before balance and order book updates.
 During the pause window, it is recommended that trades are cancellable.
 During the pause window, it is recommended that when a user tries to place a new order a helpful message is displayed to the user.
+
+<a name="order_book"/>
 
 ### 2.6 Order Book
 
@@ -90,6 +120,8 @@ There are two options for handling these sell orders:
 1. During trading pause and after balance updates, orders which cannot be filled are cancelled.
 
 The first option is the least disruptive and may also be the easiest if the exchange supports margin trading. The second option can be done with a linear scan over the order book.
+
+<a name="integration_testing"/>
 
 ## 3. Integration Testing
 
