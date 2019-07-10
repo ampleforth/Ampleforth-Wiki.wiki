@@ -53,4 +53,16 @@ Listening should begin with the first block whose timestamp is within the window
 
 Listening should go until at least X confirmation blocks after the last block whose timestamp is within the window. This accounts for any uncle blocks or chain reorganizations.
 
+### 2.3 Deposits and Withdrawals
 
+Deposits and withdrawals of AMPLs should be paused X minutes before the window start. This ensures there’s no race condition between balance adjustments onchain and offchain. These can be unpaused after the window end or rebase transaction is confirmed, after all balances have been updated and trading has resumed. If there are pending withdrawals, they must either be cancelled or scaled when balances are scaled. 
+
+Note that if an incoming deposit were to happen during a pause window, the block timestamp of that deposit should be observed. Before crediting a user’s account, check if the transfer happened before or after the rebase operation, because the scaling factor may need to be applied.
+
+### 2.4 Balance Updates
+
+If balance updates are a non-atomic operation in your infrastructure, AMPL trading should be paused before updating user balances.Every balance is then adjusted by the same, global scaling factor. The scaling factor `S` is calculated as follows: 
+
+    S = new_supply / old_supply
+
+The `old_supply` is the last supply that was used for exchange balance updates. This is important, in case a previous rebase event was missed. The `new_supply` is simply the current `totalSupply()`, X confirmations after the rebase.
