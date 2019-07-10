@@ -2,7 +2,8 @@ For assistance, please reach out to us at dev-support@ampleforth.org
 
 ### Table of Contents  
 - [1. Introduction](#intro)  
-  * [1.1 Rebase Rules](#rules)
+  * [1.1 Rebase Output](#output)
+  * [1.2 Rebase Rules](#rules)
 - [2. Integration Steps](#steps)  
   * [2.1 Example Timeline](#timeline)
   * [2.2 Watching for Rebase Events](#watching)
@@ -24,6 +25,10 @@ When a rebase changes the total supply, all user wallets holding AMPL tokens adj
 <img src="https://frgs3.s3-us-west-1.amazonaws.com/images/integration.jpg" width="600"></img>
 </p>
 
+<a name="output"/>
+
+### 1.1 Rebase Output
+
 Each time a `rebase` executes succesfully, the function emits a log message that includes an updated `totalSupply` 
 
     event LogRebase(
@@ -35,7 +40,7 @@ This new `totalSupply` value from the log output, can be used to safely update u
 
 <a name="rules"/>
 
-### 1.1 Rebase Rules
+### 1.2 Rebase Rules
 The `rebase` method strictly adheres to a simple set of rules. Specifically, rebases:
 1. Occur at most once per day.
 1. Only occur within the block timestamp window: **8:00PM UTC - 8:20PM UTC**.
