@@ -49,6 +49,7 @@ The `rebase` method strictly adheres to a simple set of rules. Specifically, reb
 
 Please note that block timestamps may have slight deviation from wall timestamps. Continue reading below to learn about the integration steps in greater detail.
 
+<br>
 <a name="steps"/>
 
 # 2. Integration Steps
@@ -126,6 +127,7 @@ There are two options for handling these sell orders:
 
 The first option is the least disruptive and may also be the easiest if the exchange supports margin trading. The second option can be done with a linear scan over the order book.
 
+<br>
 <a name="integration_testing"/>
 
 # 3. Integration Testing
