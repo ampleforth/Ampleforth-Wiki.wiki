@@ -2,8 +2,6 @@ For assistance, please reach out to us at dev-support@ampleforth.org
 
 ## 1. Introduction
 
-<img width="100" src="https://assets.fragments.org/a_white.png"></img>
-
 The Ampleforth AMPL token is a standard ERC-20 token deployed on Ethereum, with one unique piece of behavior: it has a `rebase` function that adjusts the total supply up or down. The size of this adjustment is calculated automatically. 
 
 When a rebase changes the total supply, all user wallets holding AMPL tokens adjust up or down globally by the same scaling factor. This global balance update happens atomically for all wallets in a single transaction. Ultimately, this means that when an exchange's pooled wallet balance is adjusted, user balances need to be adjusted accordingly.
@@ -71,3 +69,28 @@ If balance updates are a non-atomic operation in your infrastructure, AMPL tradi
     S = new_supply / old_supply
 
 The `old_supply` is the last supply that was used for exchange balance updates. This is important, in case a previous rebase event was missed. The `new_supply` is simply the current `totalSupply()`, X confirmations after the rebase.
+
+### 2.5 Trading Pause
+
+AMPL trading should be paused before balance and order book updates.
+During the pause window, it is recommended that trades are cancellable.
+During the pause window, it is recommended that when a user tries to place a new order a helpful message is displayed to the user.
+
+### 2.6 Order Book
+
+In the case where balances decrease, there may be some open orders in the book which cannot be filled. For example:
+
+    1. Alice has 10 AMPL
+    2. Alice places a sell order for 9.9 AMPL
+    3. Supply decreases, and Alice has 9.5 AMPL
+    4. The sell amount is greater than Alice’s balance.
+
+There are two options for handling these sell orders:
+1. Orders are left unchanged. When matched, they are filled as much as possible with the rest being cancelled.
+1. During trading pause and after balance updates, orders which cannot be filled are cancelled.
+
+The first option is the least disruptive and may also be the easiest if the exchange supports margin trading. The second option can be done with a linear scan over the order book.
+
+## 3. Integration Testing
+
+
