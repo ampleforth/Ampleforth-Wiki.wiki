@@ -131,8 +131,8 @@ The first option is the least disruptive and may also be the easiest if the exch
 ## 3. Integration Testing
 
 To test and deploy your integration, please refer to: 
-* [Deployment Info](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Deployment-Info)
-* [Test Case Checklist](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Testing-Checklist)
+* [Integration Deployment Info](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Deployment-Info)
+* [Integration Testing Checklist](https://github.com/ampleforth/Public-Wiki/wiki/Integration-Testing-Checklist)
 
 For assistance, please reach out to us at dev-support@ampleforth.org
 <br><br>
