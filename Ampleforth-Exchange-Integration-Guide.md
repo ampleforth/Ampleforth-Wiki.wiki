@@ -10,14 +10,12 @@ When a rebase changes the total supply, all user wallets holding AMPL tokens adj
 </p>
 
 Each time a `rebase` executes succesfully, the function emits a log message that includes an updated `totalSupply` 
-<br><br>
 
     event LogRebase(
       uint256 indexed epoch,
       uint256 totalSupply
     );
 
-<br>
 This new `totalSupply` value from the log output, can be used to safely update user balances on centralized exchanges.
 
 ### 1.1 Rebase Rules
@@ -39,7 +37,6 @@ All integration steps derive from the observation that user-balances may change 
 Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
 
 ### 2.1 Example Timeline
-<br>
 
     7:50pm UTC - AMPL deposits and withdrawals are paused
     7:55pm UTC - AMPL trading is paused
@@ -48,7 +45,6 @@ Below is a sample timeline of events that safely propagates supply changes to us
     8:06pm UTC - Rebase event has passed X confirmations. Balances are updated
     8:07pm UTC - Trading unpaused, deposits/withdrawals unpaused
   
-<br>
 ### 2.2 Watching for Rebase Events
 
 It is recommended that the exchange listens for or polls the rebase log message (LogRebase) and wait for X confirmations before applying the result.
@@ -59,7 +55,9 @@ Listening should go until at least X confirmation blocks after the last block wh
 
 ### 2.3 Deposits and Withdrawals
 
-Deposits and withdrawals of AMPLs should be paused X minutes before the window start. This ensures there’s no race condition between balance adjustments onchain and offchain. These can be unpaused after the window end or rebase transaction is confirmed, after all balances have been updated and trading has resumed. If there are pending withdrawals, they must either be cancelled or scaled when balances are scaled. 
+* Deposits and withdrawals of AMPLs should be paused X minutes before the window start. This ensures there’s no race condition between balance adjustments onchain and offchain. 
+* These can be unpaused after the window end or rebase transaction is confirmed, after all balances have been updated and trading has resumed. 
+* If there are pending withdrawals, they must either be cancelled or scaled when balances are scaled. 
 
 Note that if an incoming deposit were to happen during a pause window, the block timestamp of that deposit should be observed. Before crediting a user’s account, check if the transfer happened before or after the rebase operation, because the scaling factor may need to be applied.
 
