@@ -97,4 +97,5 @@ To test and deploy your integration, please refer to:
 * Deployment Info
 * Test Case Checklist
 
+For assistance, please reach out to us at dev-support@ampleforth.org
 <br><br>
