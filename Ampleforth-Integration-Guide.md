@@ -1,7 +1,7 @@
 We are happy to assist, please reach out to us at dev-support@ampleforth.org
 
 ## Table of Contents  
-- [1. Introduction](#intro)  
+- [1. Overview](#intro)  
   * [1.1 Rebase Output](#output)
   * [1.2 Rebase Rules](#rules)
 - [2. Integration Steps](#steps)  
@@ -15,7 +15,7 @@ We are happy to assist, please reach out to us at dev-support@ampleforth.org
 <br>
 <a name="intro"/>
 
-# 1. Introduction
+# 1. Overview
 
 The Ampleforth AMPL token is a standard ERC-20 token deployed on Ethereum, with one unique piece of behavior: it has a `rebase` function that adjusts the total supply up or down. The size of this adjustment is calculated automatically. For full context about the economic motivation for this solution please see the [whitepaper](https://www.ampleforth.org/paper).
 
