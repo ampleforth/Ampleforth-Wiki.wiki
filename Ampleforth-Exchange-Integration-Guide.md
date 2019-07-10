@@ -1,6 +1,6 @@
 For assistance, please reach out to us at dev-support@ampleforth.org
 
-## Introduction
+## 1. Introduction
 The Ampleforth AMPL token is a standard ERC-20 token deployed on Ethereum, with one unique piece of behavior: it has a `rebase` function that adjusts the total supply up or down. The size of this adjustment is calculated automatically. 
 
 When a rebase changes the total supply, all user wallets holding AMPL tokens adjust up or down globally by the same scaling factor. This global balance update happens atomically for all wallets in a single transaction. Ultimately, this means that when an exchange's pooled wallet balance is adjusted, user balances need to be adjusted accordingly.
@@ -18,4 +18,12 @@ Each time a `rebase` executes succesfully, the function emits a log message that
 
 This new `totalSupply` value from the log output, can be used to safely update user balances on centralized exchanges.
 
-1.1 Rebase Rules
+### 1.1 Rebase Rules
+The `rebase` method strictly adheres to a simple set of rules. Specifically, rebases:
+1. Occur at most once per day.
+1. Only occur within the block timestamp window: **8:00PM UTC - 8:20PM UTC**.
+1. Can execute with zero supply adjustment.
+1. If a rebase fails within the time window, the protocol waits until the next window to accept another rebase call.
+
+Please note that block timestamps may have slight deviation from wall timestamps. Continue reading below to learn about the integration steps in greater detail.
+
