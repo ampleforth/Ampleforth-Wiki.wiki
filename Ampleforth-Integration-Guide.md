@@ -59,11 +59,11 @@ All integration steps derive from the observation that user-balances may change 
 1. **UPDATE** balances
 1. **RESUME** withdrawals and trading
 
-Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
-
 <a name="timeline"/>
 
 ## 2.1 Example Timeline
+
+Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
 
     7:50pm UTC - AMPL deposits and withdrawals are paused
     7:55pm UTC - AMPL trading is paused
