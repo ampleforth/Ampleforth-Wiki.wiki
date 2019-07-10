@@ -36,5 +36,21 @@ All integration steps derive from the observation that user-balances may change 
 
 Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
 
+### 2.1 Example Timeline
+
+    7:50pm UTC - AMPL deposits and withdrawals are paused
+    7:55pm UTC - AMPL trading is paused
+    7:56pm UTC - Begin watching for rebase event
+    8:04pm UTC - Rebase is detected
+    8:06pm UTC - Rebase event has passed X confirmations. Balances are updated
+    8:07pm UTC - Trading unpaused, deposits/withdrawals unpaused
+
+### 2.2 Watching for Rebase Events
+
+It is recommended that the exchange listens for or polls the rebase log message (LogRebase) and wait for X confirmations before applying the result.
+
+Listening should begin with the first block whose timestamp is within the window. If the exchange listening process uses wall time, they should begin watching X minutes before window start to account for block timestamp drift.
+
+Listening should go until at least X confirmation blocks after the last block whose timestamp is within the window. This accounts for any uncle blocks or chain reorganizations.
 
 
