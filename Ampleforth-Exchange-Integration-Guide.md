@@ -22,7 +22,7 @@ The Ampleforth AMPL token is a standard ERC-20 token deployed on Ethereum, with 
 When a rebase changes the total supply, all user wallets holding AMPL tokens adjust up or down globally by the same scaling factor. This global balance update happens atomically for all wallets in a single transaction. Ultimately, this means that when an exchange's pooled wallet balance is adjusted, user balances need to be adjusted accordingly.
 
 <p align="center">
-<img src="https://frgs3.s3-us-west-1.amazonaws.com/images/integration.jpg" width="600"></img>
+<img src="https://frgs3.s3-us-west-1.amazonaws.com/images/integration_bw.jpg" width="700"></img>
 </p>
 
 <a name="output"/>
