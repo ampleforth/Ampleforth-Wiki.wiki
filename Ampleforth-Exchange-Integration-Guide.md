@@ -25,6 +25,8 @@ Each time a `rebase` changes the total supply, all user wallets holding AMPL tok
 <img src="https://frgs3.s3-us-west-1.amazonaws.com/images/integration_bw.jpg" width="700"></img>
 </p>
 
+With Ampleforth team’s support, Bitfinex was able to complete integration with one engineer over the course of 1 week.
+
 <a name="output"/>
 
 ## 1.1 &nbsp;Rebase Output
