@@ -96,7 +96,7 @@ Note that if an incoming deposit were to happen during a pause window, the block
 
 ## 2.4 &nbsp;Balance Updates
 
-If balance updates are a non-atomic operation in your infrastructure, AMPL trading should be paused before updating user balances.Every balance is then adjusted by the same, global scaling factor. The scaling factor `S` is calculated as follows: 
+If balance updates are a non-atomic operation in your infrastructure, AMPL trading should be paused before updating user balances. Every balance is then adjusted by the same, global scaling factor. The scaling factor `S` is calculated as follows: 
 
     S = new_supply / old_supply
 
