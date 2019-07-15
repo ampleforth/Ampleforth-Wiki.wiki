@@ -1,4 +1,4 @@
-If your system can pass the following test cases, then you can have confidence that the integration is safe and complete.
+If your system passes the following test cases, then you can have confidence the integration is safe and complete.
 
 ## Balance Updates
 - [ ] User balances updated correctly on Expansion
