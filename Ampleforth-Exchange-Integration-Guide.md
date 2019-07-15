@@ -45,7 +45,7 @@ The `rebase` method strictly adheres to a simple set of rules. Specifically, reb
 1. Occur at most once per day.
 1. Only occur within the block timestamp window: **8:00PM UTC - 8:20PM UTC**.
 1. Can execute with zero supply adjustment.
-1. If a rebase fails within the time window, the protocol waits until the next window to accept another rebase call.
+1. If no rebase occurs within the time window, the protocol waits until the next window to accept another rebase call.
 
 Please note that block timestamps may have slight deviation from wall timestamps. Continue reading below to learn about the integration steps in greater detail.
 
