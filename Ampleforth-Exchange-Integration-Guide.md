@@ -107,8 +107,8 @@ The `old_supply` is the last supply that was used for exchange balance updates. 
 ## 2.5 &nbsp;Trading Pause
 
 AMPL trading should be paused before balance and order book updates.
-During the pause window, it is recommended that trades are cancellable.
-During the pause window, it is recommended that when a user tries to place a new order a helpful message is displayed to the user.
+* During pause window, it is recommended that trades are cancellable.
+* During pause window, it is recommended that when a user tries to place a new order a helpful message is displayed.
 
 <a name="order_book"/>
 
@@ -121,7 +121,7 @@ In the case where balances decrease, there may be some open orders in the book w
     3. Supply decreases, and Alice has 9.5 AMPL
     4. The sell amount is greater than Alice’s balance.
 
-There are two options for handling these sell orders:
+There are two options for handling these orders:
 1. Orders are left unchanged. When matched, they are filled as much as possible with the rest being cancelled.
 1. During trading pause and after balance updates, orders which cannot be filled are cancelled.
 
