@@ -1,5 +1,7 @@
 We are happy to assist, please reach out to us at dev-support@ampleforth.org
 
+With Ampleforth team’s support, Bitfinex was able to complete integration with one engineer over the course of 1 week.
+
 ## Table of Contents  
 - [1. Overview](#intro)  
   * [1.1 Rebase Output](#output)
@@ -24,8 +26,6 @@ Each time a `rebase` changes the total supply, all user wallets holding AMPL tok
 <p align="center">
 <img src="https://frgs3.s3-us-west-1.amazonaws.com/images/integration_bw.jpg" width="700"></img>
 </p>
-
-With Ampleforth team’s support, Bitfinex was able to complete integration with one engineer over the course of 1 week.
 
 <a name="output"/>
 
