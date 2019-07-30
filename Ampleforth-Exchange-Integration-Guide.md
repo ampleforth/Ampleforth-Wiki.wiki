@@ -122,11 +122,12 @@ In the case where balances decrease, there may be some open orders in the book w
     3. Supply decreases, and Alice has 9.5 AMPL
     4. The sell amount is greater than Alice’s balance.
 
-There are two options for handling these orders:
+There are three options for handling these orders:
 1. Orders are left unchanged. When matched, they are filled as much as possible with the rest being cancelled.
 1. During trading pause and after balance updates, orders which cannot be filled are cancelled.
+1. Alice can only place orders up to X% of her balance, so the order couldn't be placed to begin with.
 
-The first option is the least disruptive and may also be the easiest if the exchange supports margin trading. The second option can be done with a linear scan over the order book.
+The first option is the least disruptive and may also be the easiest if the exchange supports margin trading. The second option can be done with a linear scan over the order book. The third option works best with "time in force" for order expiration.
 
 <br>
 <a name="integration_testing"/>
