@@ -45,7 +45,7 @@ This new `totalSupply` value from the log output, can be used to safely update u
 ## 1.2 &nbsp;Rebase Rules
 The `rebase` method strictly adheres to a simple set of rules. Specifically, rebases:
 1. Occur at most once per day.
-1. Only occur within the block timestamp window: **8:00PM UTC - 8:20PM UTC**.
+1. Only occur within the block timestamp window: **2:00AM UTC - 2:20AM UTC**.
 1. Can execute with zero supply adjustment.
 
 Please note that block timestamps may have slight deviation from wall timestamps. Continue reading below to learn about the integration steps in greater detail.
@@ -66,12 +66,12 @@ All integration steps derive from the observation that user-balances may change 
 
 Below is a sample timeline of events that safely propagates supply changes to users on a centralized exchange.
 
-    7:50pm UTC - AMPL deposits and withdrawals are paused
-    7:55pm UTC - AMPL trading is paused
-    7:56pm UTC - Begin watching for rebase event
-    8:04pm UTC - Rebase is detected
-    8:06pm UTC - Rebase event has passed X confirmations. Balances are updated
-    8:07pm UTC - Trading unpaused, deposits/withdrawals unpaused
+    1:50am UTC - AMPL deposits and withdrawals are paused
+    1:55am UTC - AMPL trading is paused
+    1:56am UTC - Begin watching for rebase event
+    2:04am UTC - Rebase is detected
+    2:06am UTC - Rebase event has passed X confirmations. Balances are updated
+    2:07am UTC - Trading unpaused, deposits/withdrawals unpaused
   
 <a name="watching"/>
 
