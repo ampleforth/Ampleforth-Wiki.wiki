@@ -1,6 +1,6 @@
 # TokenInfo
 
-The [TokenInfo API](https://service-api.fragments.org/ampl-token-info) retrieves the token supply, oracle values, and most recent rebase information from the ethereum blockchain.
+The [TokenInfo API](https://web-api.ampleforth.org/eth/token-info) retrieves the token supply, oracle values, and most recent rebase information from the ethereum blockchain.
 
 ```javascript
   fetch("https://web-api.ampleforth.org/eth/token-info");
