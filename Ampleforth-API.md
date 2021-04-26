@@ -5,7 +5,7 @@ The [TokenInfo API](https://web-api.ampleforth.org/eth/token-info) retrieves the
 ```javascript
   fetch("https://web-api.ampleforth.org/eth/token-info");
 
-  # Example RESPONSE
+  // Example RESPONSE
   {
    "epoch":667,
    "addresses":{
